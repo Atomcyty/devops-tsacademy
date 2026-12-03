@@ -1,0 +1,20 @@
+name: CI
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+      - name: Vet
+        run: go vet ./...
+        working-directory: lab
+      - name: Build image
+        run: docker build -t lab:ci lab
+      - name: Run and test
+        run: |
+          docker run -d -p 8080:8080 --name lab lab:ci
+          sleep 3
+          curl --fail localhost:8080
