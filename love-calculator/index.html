@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Love Match Calculator</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+h1 {
+    color: #e91e63;
+}
+
+.heart {
+    font-size: 55px;
+    margin: 10px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 10px;
+    background: #e91e63;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #c2185b;
+}
+
+#result {
+    margin-top: 25px;
+    color: #e91e63;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+#message {
+    color: #555;
+    font-size: 15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="heart">❤️</div>
+
+    <h1>Love Match Calculator</h1>
+
+    <p>Discover your fun love compatibility score!</p>
+
+    <input
+        type="text"
+        id="name1"
+        placeholder="Enter First Person's Name"
+    >
+
+    <input
+        type="text"
+        id="name2"
+        placeholder="Enter Second Person's Name"
+    >
+
+    <button onclick="calculateLove()">
+        Calculate Love ❤️
+    </button>
+
+    <div id="result"></div>
+    <div id="message"></div>
+
+    <button onclick="resetCalculator()">
+        Try Another Match
+    </button>
+
+</div>
+
+<script>
+
+function calculateLove() {
+
+    let name1 = document.getElementById("name1").value.trim();
+    let name2 = document.getElementById("name2").value.trim();
+
+    if (!name1 || !name2) {
+        alert("Please enter both names!");
+        return;
+    }
+
+    // Create a consistent score from both names
+    let pair = [name1, name2]
+        .map(n => n.toLowerCase())
+        .sort()
+        .join("|");
+
+    let score = 0;
+
+    for (let i = 0; i < pair.length; i++) {
+        score = (score * 31 + pair.charCodeAt(i)) % 101;
+    }
+
+    document.getElementById("result").innerHTML =
+        name1 + " ❤️ " + name2 + "<br>" +
+        score + "% Compatibility";
+
+    let message = "";
+
+    if (score >= 80) {
+        message = "A beautiful match! Keep building your connection. 💕";
+    } else if (score >= 60) {
+        message = "There is potential! Keep getting to know each other. ❤️";
+    } else if (score >= 40) {
+        message = "Friendship and understanding can grow. 😊";
+    } else {
+        message = "Every relationship takes communication and effort. 💗";
+    }
+
+    document.getElementById("message").innerText = message;
+
+}
+
+function resetCalculator() {
+
+    document.getElementById("name1").value = "";
+    document.getElementById("name2").value = "";
+    document.getElementById("result").innerHTML = "";
+    document.getElementById("message").innerText = "";
+
+}
+
+</script>
+
+</body>
+</html>
+
+
